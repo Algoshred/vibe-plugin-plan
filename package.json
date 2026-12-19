@@ -34,7 +34,7 @@
     "url": "https://github.com/tvvignesh"
   },
   "license": "MIT",
-  "description": "Plan orchestration meta-plugin for vibecontrols — owns the PlanProvider contract and dispatches to registered providers (plannotator etc.).",
+  "description": "Plan orchestration meta-plugin for vibecontrols \u2014 owns the PlanProvider contract and dispatches to registered providers (plannotator etc.).",
   "dependencies": {
     "@vibecontrols/plugin-sdk": "2026.601.1"
   },
@@ -72,7 +72,8 @@
     "dist/**/*",
     "!dist/**/*.map",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "vibe-plugin.sig.json"
   ],
   "overrides": {
     "lodash": "4.18.1",

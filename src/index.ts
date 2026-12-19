@@ -17,6 +17,7 @@
  * Companion provider: @vibecontrols/vibe-plugin-plan-plannotator
  */
 
+import { readFileSync } from "node:fs";
 import type { Command } from "commander";
 
 import {
@@ -54,7 +55,22 @@ export type {
 } from "./types.js";
 
 const PLUGIN_NAME = "plan";
-const PLUGIN_VERSION = "2026.531.1";
+function readPackageVersion(): string {
+  try {
+    const pkgPath = new URL("../package.json", import.meta.url);
+    const parsed = JSON.parse(readFileSync(pkgPath, "utf-8")) as {
+      version?: unknown;
+    };
+    if (typeof parsed.version === "string" && parsed.version.trim()) {
+      return parsed.version.trim();
+    }
+  } catch {
+    /* fallback below if package.json is unavailable */
+  }
+  return "0.0.0";
+}
+
+const PLUGIN_VERSION = readPackageVersion();
 
 /**
  * Provider packages this meta routes to + per-platform defaults. The meta —
